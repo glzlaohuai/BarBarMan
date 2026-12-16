@@ -1,0 +1,62 @@
+name: 🐞 Bug report / 问题反馈
+description: Something isn't working as expected. / 遇到了问题或异常。
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve BarBarMan! Please check [existing issues](https://github.com/glzlaohuai/BarBarMan/issues) first.
+        感谢你帮助改进 BarBarMan！提交前请先看看[已有的 Issue](https://github.com/glzlaohuai/BarBarMan/issues) 里有没有相同的问题。
+
+        Tip: reporting from BarBarMan (Settings › Support & Feedback › Report a Bug) fills in the version details for you.
+        提示：在 BarBarMan 的「设置 › 支持与反馈 › 报告问题」里打开本页面，会自动填好版本信息。
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened? / 发生了什么？
+      description: A clear description of the problem. / 清楚地描述你遇到的问题。
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce / 复现步骤
+      placeholder: |
+        1.
+        2.
+        3.
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior / 期望的结果
+  - type: input
+    id: items
+    attributes:
+      label: Menu bar items involved / 涉及的菜单栏图标
+      description: If the problem is with a particular app's menu bar item, which app? / 如果问题和某个 App 的菜单栏图标有关，请写出 App 名称。
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots or recordings / 截图或录屏
+      description: Drag files here. / 可以直接把文件拖到这里。
+  - type: input
+    id: version
+    attributes:
+      label: BarBarMan version / BarBarMan 版本
+      placeholder: "1.0.0 (1)"
+    validations:
+      required: true
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version / macOS 版本
+      placeholder: "26.1 (25B78)"
+    validations:
+      required: true
+  - type: textarea
+    id: system-info
+    attributes:
+      label: System information / 系统信息
+      description: Filled in automatically when you report from BarBarMan. / 从 BarBarMan 内提交时会自动填写。
+      render: text

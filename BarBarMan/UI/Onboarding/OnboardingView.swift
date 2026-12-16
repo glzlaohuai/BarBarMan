@@ -20,6 +20,7 @@ final class OnboardingWindowController: NSObject, NSWindowDelegate {
 
     func show() {
         if let window {
+            AppActivation.shared.windowWillShow()
             window.makeKeyAndOrderFront(nil)
             NSApp.activate()
             return
@@ -58,7 +59,6 @@ final class OnboardingWindowController: NSObject, NSWindowDelegate {
 
     func windowWillClose(_ notification: Notification) {
         environment.permissions.endPolling()
-        AppActivation.shared.windowDidClose()
         window = nil
         model = nil
     }

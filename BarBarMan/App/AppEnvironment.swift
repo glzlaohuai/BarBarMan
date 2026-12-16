@@ -71,12 +71,28 @@ final class AppEnvironment {
         onboarding.show()
     }
 
-    /// Closes every BarBarMan window; the app keeps running in the menu bar.
+    /// Closes every BarBarMan window, minimized ones included; the app keeps running in the menu bar.
     func closeAllWindows() {
         panel.close(animated: false)
-        for window in NSApp.windows where window.isVisible && window.styleMask.contains(.titled) {
-            window.performClose(nil)
+        for window in NSApp.windows where window.styleMask.contains(.titled) {
+            if window.isMiniaturized {
+                window.close()
+            } else if window.isVisible {
+                window.performClose(nil)
+            }
         }
+    }
+
+    // MARK: Support & feedback
+
+    /// Opens a new GitHub issue, pre-filled with BarBarMan's version and other non-personal details.
+    func openFeedback(_ kind: FeedbackKind) {
+        panel.close(animated: false)
+        NSWorkspace.shared.open(kind.issueURL(systemInfo: SystemInfo(environment: self)))
+    }
+
+    func showSupport() {
+        showSettings(page: .support)
     }
 
     // MARK: Context menu
@@ -97,11 +113,22 @@ final class AppEnvironment {
         menu.addItem(settingsItem)
         menu.addItem(.separator())
 
+        let feedback = NSMenuItem(title: String(localized: "Send Feedback"), action: nil, keyEquivalent: "")
+        let feedbackMenu = NSMenu()
+        feedbackMenu.addItem(withTitle: String(localized: "Report a Bug…"), action: #selector(MenuTarget.reportBug), keyEquivalent: "")
+        feedbackMenu.addItem(withTitle: String(localized: "Request a Feature…"), action: #selector(MenuTarget.requestFeature), keyEquivalent: "")
+        feedback.submenu = feedbackMenu
+        menu.addItem(feedback)
+        if SupportLinks.canSponsor {
+            menu.addItem(withTitle: String(localized: "Sponsor BarBarMan…"), action: #selector(MenuTarget.showSupport), keyEquivalent: "")
+        }
+        menu.addItem(.separator())
+
         let quit = NSMenuItem(title: String(localized: "Quit BarBarMan"), action: #selector(MenuTarget.quit), keyEquivalent: "q")
         menu.addItem(quit)
 
         let target = MenuTarget(environment: self)
-        for item in menu.items { item.target = target }
+        for item in menu.items + feedbackMenu.items { item.target = target }
         // Keep the target alive for the lifetime of the menu.
         objc_setAssociatedObject(menu, &MenuTarget.associationKey, target, .OBJC_ASSOCIATION_RETAIN)
         menuBar.controlItems.popUp(menu)
@@ -153,5 +180,8 @@ private final class MenuTarget: NSObject {
         environment.menuBar.setPaused(!environment.menuBar.isPaused)
     }
     @objc func openSettings() { environment?.showSettings() }
+    @objc func reportBug() { environment?.openFeedback(.bug) }
+    @objc func requestFeature() { environment?.openFeedback(.feature) }
+    @objc func showSupport() { environment?.showSupport() }
     @objc func quit() { AppTermination.quit() }
 }

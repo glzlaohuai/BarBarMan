@@ -1,0 +1,37 @@
+name: 💡 Feature request / 功能建议
+description: Suggest a new feature or an improvement. / 提出新功能或改进建议。
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the idea! Please check [existing issues](https://github.com/glzlaohuai/BarBarMan/issues) first — a 👍 on an existing request helps too.
+        感谢你的建议！提交前请先看看[已有的 Issue](https://github.com/glzlaohuai/BarBarMan/issues)，给已有的建议点个 👍 也很有帮助。
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would it solve? / 想解决什么问题？
+      description: e.g. "Every time I …, I have to …" / 例如：「每次……的时候，我都得……」
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: The solution you'd like / 你希望怎么解决
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you've considered / 考虑过的其他方案
+  - type: input
+    id: version
+    attributes:
+      label: BarBarMan version / BarBarMan 版本
+      placeholder: "1.0.0 (1)"
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version / macOS 版本
+      placeholder: "26.1 (25B78)"

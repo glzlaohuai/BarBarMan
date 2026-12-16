@@ -15,6 +15,7 @@ BarBarMan 是一款 macOS 26 菜单栏收纳工具。菜单栏只留下你在意
 | **布局管理** | 设置 › 布局：在「菜单栏 / 面板 / 隐藏」三区之间拖拽，立即生效；支持重命名 |
 | **智能规则** | 满足条件时自动把图标请回菜单栏：电量、电源、Wi‑Fi、App 运行 / 前台、外接显示器、时间段 |
 | **新图标提醒** | 新出现的图标自动进入面板并带蓝点 |
+| **反馈与赞助** | 设置 › 支持与反馈（或右键菜单栏图标）：一键报告问题 / 建议新功能，自动附带版本信息；赞助入口 |
 | **其它** | 开机启动、暂停收纳、菜单栏图标样式、首次启动引导、中英双语 |
 
 ## 构建
@@ -34,6 +35,8 @@ open build/DerivedData/Build/Products/Debug/BarBarMan.app
 scripts/release.sh                                  # 归档 + Developer ID 签名 + DMG
 NOTARY_PROFILE=BarBarMan scripts/release.sh         # 同时公证并装订（需先 notarytool store-credentials）
 ```
+
+产物为 `build/release/BarBarMan.dmg`。未公证的 DMG 在其他 Mac 上会被 Gatekeeper 拦截，对外分发前请先公证。
 
 ## 权限
 
@@ -60,7 +63,7 @@ NOTARY_PROFILE=BarBarMan scripts/release.sh         # 同时公证并装订（�
 
 ```
 BarBarMan/
-  App/              入口、AppDelegate、依赖装配、调试命令
+  App/              入口、AppDelegate、依赖装配、Dock 图标管理、赞助与反馈配置、调试命令
   Core/MenuBar/     菜单栏引擎：窗口扫描、归属识别、截图、事件合成、菜单追踪、MenuBarManager
   Core/Model/       设置、图标偏好、权限、登录项
   Core/Rules/       智能规则模型、系统状态监控、规则引擎
@@ -70,6 +73,7 @@ BarBarMan/
   UI/DesignSystem/  通用组件、菜单栏图标绘制
   Resources/        字符串目录（Localizable / InfoPlist）
 Design/             App 图标渲染脚本与原图
+.github/            Issue 模板（问题反馈 / 功能建议）、FUNDING.yml（仓库的 Sponsor 按钮）
 ```
 
 ## 调试
@@ -91,3 +95,24 @@ swift -e 'import Foundation; DistributedNotificationCenter.default().postNotific
 - 仅支持 macOS 26；超宽分隔项技巧依赖 macOS 26 的菜单栏实现。
 - 极少数基于 Electron 的图标会忽略合成点击，BarBarMan 会自动改用辅助功能「按下」动作。
 - 多显示器下，若有显示器位于主屏左侧，被推出屏幕的图标坐标会落在其范围内（不影响使用）。
+
+## 反馈
+
+遇到问题或有新想法，欢迎[提交 Issue](https://github.com/glzlaohuai/BarBarMan/issues/new/choose)。在 App 内通过「设置 › 支持与反馈」或右键菜单栏图标 ›「发送反馈」提交，会自动填好 BarBarMan 版本、macOS 版本等（不含任何个人信息）。
+
+## 赞助
+
+BarBarMan 免费使用。如果它对你有帮助，欢迎通过 [GitHub Sponsors](https://github.com/sponsors/glzlaohuai) 支持它的开发，或者给仓库点个 ⭐。
+
+### 配置赞助渠道（维护者）
+
+App 内的赞助入口全部由 `BarBarMan/App/SupportLinks.swift` 决定，没有填写账号的渠道不会显示：
+
+| 渠道 | 配置 |
+|---|---|
+| GitHub Sponsors | `githubSponsors`（需先在 github.com/sponsors 开通） |
+| Buy Me a Coffee | `buyMeACoffee` |
+| 爱发电 | `afdian` |
+| 微信 / 支付宝收款码 | 把 `sponsor-wechat.png`、`sponsor-alipay.png`（也可以是 .jpg）放进 `BarBarMan/Resources/Sponsor/` 后重新构建 |
+
+改动账号时，同步更新 `.github/FUNDING.yml`（仓库页的 Sponsor 按钮）和本节的链接。

@@ -160,6 +160,26 @@
         }
       }
     },
+    "Afdian": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "爱发电"
+          }
+        }
+      }
+    },
+    "Alipay": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "支付宝"
+          }
+        }
+      }
+    },
     "All tidy": {
       "localizations": {
         "zh-Hans": {
@@ -353,6 +373,26 @@
         }
       }
     },
+    "BarBarMan is free. If it keeps your menu bar tidy, consider supporting its development — it helps BarBarMan keep up with every new version of macOS.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BarBarMan 是免费的。如果它让你的菜单栏清爽了不少，欢迎支持它的开发——这能让 BarBarMan 持续跟上每一个新版本的 macOS。"
+          }
+        }
+      }
+    },
+    "BarBarMan on GitHub": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BarBarMan 的 GitHub 主页"
+          }
+        }
+      }
+    },
     "BarBarMan works entirely on your Mac. It never records your screen or sends anything anywhere.": {
       "localizations": {
         "zh-Hans": {
@@ -419,6 +459,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "电量低、连上特定 Wi‑Fi、接入外接显示器……条件满足时自动把图标请回菜单栏。"
+          }
+        }
+      }
+    },
+    "Buy a coffee with a card, Apple Pay or PayPal.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用银行卡、Apple Pay 或 PayPal 请杯咖啡。"
           }
         }
       }
@@ -553,6 +603,16 @@
         }
       }
     },
+    "Copied": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已拷贝"
+          }
+        }
+      }
+    },
     "Copy": {
       "localizations": {
         "zh-Hans": {
@@ -663,6 +723,16 @@
         }
       }
     },
+    "Enjoying BarBarMan?": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "喜欢 BarBarMan 吗？"
+          }
+        }
+      }
+    },
     "External Display": {
       "localizations": {
         "zh-Hans": {
@@ -679,6 +749,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "外接显示器"
+          }
+        }
+      }
+    },
+    "Feedback": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "反馈"
           }
         }
       }
@@ -709,6 +789,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "网格"
+          }
+        }
+      }
+    },
+    "Help": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "帮助"
           }
         }
       }
@@ -769,6 +859,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "在面板"
+          }
+        }
+      }
+    },
+    "Included in bug reports so problems can be reproduced. It contains no personal information and no names of your apps or menu bar items.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "报告问题时会附带这些信息，便于复现。其中不含任何个人信息，也不含你的 App 或菜单栏图标的名称。"
           }
         }
       }
@@ -949,6 +1049,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "最小化"
+          }
+        }
+      }
+    },
+    "Monthly or one-time sponsorship through GitHub.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "通过 GitHub 按月或一次性赞助。"
           }
         }
       }
@@ -1169,6 +1279,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "打开面板"
+          }
+        }
+      }
+    },
+    "Opens a new issue on GitHub with your BarBarMan and macOS versions already filled in. A free GitHub account is required.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "会在 GitHub 上新建一个 Issue，并自动填好 BarBarMan 和 macOS 的版本信息。需要一个免费的 GitHub 账号。"
+          }
+        }
+      }
+    },
+    "Other Ways to Help": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "其他支持方式"
           }
         }
       }
@@ -1403,6 +1533,46 @@
         }
       }
     },
+    "Report a Bug": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "报告问题"
+          }
+        }
+      }
+    },
+    "Report a Bug…": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "报告问题…"
+          }
+        }
+      }
+    },
+    "Request a Feature": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "建议新功能"
+          }
+        }
+      }
+    },
+    "Request a Feature…": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "建议新功能…"
+          }
+        }
+      }
+    },
     "Required": {
       "localizations": {
         "zh-Hans": {
@@ -1463,6 +1633,16 @@
         }
       }
     },
+    "Scan with your phone to sponsor.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用手机扫码赞助。"
+          }
+        }
+      }
+    },
     "Screen Recording": {
       "localizations": {
         "zh-Hans": {
@@ -1489,6 +1669,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "全选"
+          }
+        }
+      }
+    },
+    "Send Feedback": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "发送反馈"
           }
         }
       }
@@ -1643,12 +1833,102 @@
         }
       }
     },
+    "Something isn’t working as expected.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "有功能没有按预期工作。"
+          }
+        }
+      }
+    },
+    "Sponsor": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "赞助"
+          }
+        }
+      }
+    },
+    "Sponsor BarBarMan…": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "赞助 BarBarMan…"
+          }
+        }
+      }
+    },
+    "Sponsor with WeChat Pay or Alipay.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "通过微信或支付宝赞助。"
+          }
+        }
+      }
+    },
+    "Star BarBarMan on GitHub": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 GitHub 上给 BarBarMan 点个 Star"
+          }
+        }
+      }
+    },
+    "Stars help more people discover BarBarMan.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Star 能让更多人发现 BarBarMan。"
+          }
+        }
+      }
+    },
     "Start from an idea": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "从一个灵感开始"
+          }
+        }
+      }
+    },
+    "Suggest a new feature or an improvement.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "提出新功能或改进建议。"
+          }
+        }
+      }
+    },
+    "Support & Feedback": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "支持与反馈"
+          }
+        }
+      }
+    },
+    "System Information": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "系统信息"
           }
         }
       }
@@ -1849,6 +2129,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "等待你在系统设置中批准"
+          }
+        }
+      }
+    },
+    "WeChat Pay": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "微信支付"
           }
         }
       }

@@ -44,6 +44,25 @@ struct AboutSettingsView: View {
             }
             .padding(.top, 6)
 
+            HStack(spacing: 10) {
+                Button {
+                    NSWorkspace.shared.open(SupportLinks.repositoryURL)
+                } label: {
+                    Label {
+                        Text(verbatim: "GitHub")
+                    } icon: {
+                        Image(systemName: "chevron.left.forwardslash.chevron.right")
+                    }
+                }
+                Button {
+                    environment.settingsWindow.navigation.selection = .support
+                } label: {
+                    Label("Support & Feedback", systemImage: "heart.fill")
+                }
+            }
+            .buttonStyle(.glass)
+            .padding(.top, 2)
+
             Spacer()
 
             Text("Made for crowded menu bars and notched displays.")

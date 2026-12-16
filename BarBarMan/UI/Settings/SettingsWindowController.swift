@@ -13,6 +13,7 @@ enum SettingsPage: String, CaseIterable, Identifiable, Hashable {
     case layout
     case rules
     case permissions
+    case support
     case about
 
     var id: String { rawValue }
@@ -24,6 +25,7 @@ enum SettingsPage: String, CaseIterable, Identifiable, Hashable {
         case .layout: "Layout"
         case .rules: "Smart Rules"
         case .permissions: "Permissions"
+        case .support: "Support & Feedback"
         case .about: "About"
         }
     }
@@ -35,6 +37,7 @@ enum SettingsPage: String, CaseIterable, Identifiable, Hashable {
         case .layout: "menubar.rectangle"
         case .rules: "wand.and.stars"
         case .permissions: "lock.shield.fill"
+        case .support: "heart.fill"
         case .about: "info.circle.fill"
         }
     }
@@ -46,6 +49,7 @@ enum SettingsPage: String, CaseIterable, Identifiable, Hashable {
         case .layout: .blue
         case .rules: .purple
         case .permissions: .green
+        case .support: .red
         case .about: .indigo
         }
     }
@@ -62,6 +66,8 @@ final class SettingsWindowController: NSObject, NSWindowDelegate {
     private unowned let environment: AppEnvironment
     let navigation = SettingsNavigation()
     private var window: NSWindow?
+    /// `show()` is also called while the window is already open (⌘,, the Dock icon…).
+    private var isPollingPermissions = false
 
     init(environment: AppEnvironment) {
         self.environment = environment
@@ -76,7 +82,10 @@ final class SettingsWindowController: NSObject, NSWindowDelegate {
         if isNew { window.center() }
         window.makeKeyAndOrderFront(nil)
         NSApp.activate()
-        environment.permissions.beginPolling()
+        if !isPollingPermissions {
+            isPollingPermissions = true
+            environment.permissions.beginPolling()
+        }
         environment.loginItem.refresh()
         environment.menuBar.requestRefresh()
         environment.menuBar.captureImages(force: true)
@@ -102,29 +111,10 @@ final class SettingsWindowController: NSObject, NSWindowDelegate {
     }
 
     func windowWillClose(_ notification: Notification) {
-        environment.permissions.endPolling()
-        AppActivation.shared.windowDidClose()
-    }
-}
-
-/// Shows BarBarMan in the Dock and app switcher while one of its windows is open.
-@MainActor
-final class AppActivation {
-    static let shared = AppActivation()
-    private var openWindows = 0
-
-    func windowWillShow() {
-        openWindows += 1
-        if NSApp.activationPolicy() != .regular {
-            NSApp.setActivationPolicy(.regular)
-        }
-    }
-
-    func windowDidClose() {
-        openWindows = max(0, openWindows - 1)
-        guard openWindows == 0 else { return }
-        DispatchQueue.main.async {
-            NSApp.setActivationPolicy(.accessory)
+        // The Dock icon goes away on its own once no window is open (see AppActivation).
+        if isPollingPermissions {
+            isPollingPermissions = false
+            environment.permissions.endPolling()
         }
     }
 }
@@ -160,6 +150,7 @@ struct SettingsRootView: View {
             case .layout: LayoutSettingsView(environment: environment)
             case .rules: RulesSettingsView(environment: environment)
             case .permissions: PermissionsSettingsView(environment: environment)
+            case .support: SupportSettingsView(environment: environment)
             case .about: AboutSettingsView(environment: environment)
             }
         }

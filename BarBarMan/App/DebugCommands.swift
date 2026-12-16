@@ -132,6 +132,12 @@ extension AppEnvironment {
                 return "frame=\(window.frame) alpha=\(window.alphaValue) visible=\(window.isVisible) key=\(window.isKeyWindow)"
             },
             "panelPresented": panel.model.isPresented,
+            "activationPolicy": NSApp.activationPolicy() == .regular ? "regular" : NSApp.activationPolicy() == .accessory ? "accessory" : "prohibited",
+            "appWindows": NSApp.windows.map { window in
+                "\(type(of: window)) titled=\(window.styleMask.contains(.titled)) visible=\(window.isVisible) mini=\(window.isMiniaturized) title=\(window.title)"
+            },
+            "feedbackURLs": [FeedbackKind.bug, .feature].map { $0.issueURL(systemInfo: SystemInfo(environment: self)).absoluteString },
+            "systemInfo": SystemInfo(environment: self).report,
         ]
         if let data = try? JSONSerialization.data(withJSONObject: state, options: [.prettyPrinted, .sortedKeys]) {
             try? data.write(to: URL(fileURLWithPath: path))

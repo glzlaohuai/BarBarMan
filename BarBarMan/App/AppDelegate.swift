@@ -17,6 +17,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         ProcessInfo.processInfo.disableSuddenTermination()
 
         MainMenuBuilder.install(target: self)
+        AppActivation.shared.start()
         Task {
             // Two copies managing the same menu bar would fight over it: the newest one wins.
             await Self.terminateOtherInstances()
@@ -82,6 +83,22 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     @objc func openSettings() {
         environment?.showSettings()
+    }
+
+    @objc func reportBug() {
+        environment?.openFeedback(.bug)
+    }
+
+    @objc func requestFeature() {
+        environment?.openFeedback(.feature)
+    }
+
+    @objc func showSupport() {
+        environment?.showSupport()
+    }
+
+    @objc func openRepository() {
+        NSWorkspace.shared.open(SupportLinks.repositoryURL)
     }
 
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
@@ -152,7 +169,21 @@ enum MainMenuBuilder {
         windowItem.submenu = windowMenu
         mainMenu.addItem(windowItem)
 
+        let helpItem = NSMenuItem()
+        let helpMenu = NSMenu(title: String(localized: "Help"))
+        helpMenu.addItem(withTitle: String(localized: "Report a Bug…"), action: #selector(AppDelegate.reportBug), keyEquivalent: "")
+        helpMenu.addItem(withTitle: String(localized: "Request a Feature…"), action: #selector(AppDelegate.requestFeature), keyEquivalent: "")
+        helpMenu.addItem(.separator())
+        if SupportLinks.canSponsor {
+            helpMenu.addItem(withTitle: String(localized: "Sponsor BarBarMan…"), action: #selector(AppDelegate.showSupport), keyEquivalent: "")
+        }
+        helpMenu.addItem(withTitle: String(localized: "BarBarMan on GitHub"), action: #selector(AppDelegate.openRepository), keyEquivalent: "")
+        for item in helpMenu.items { item.target = target }
+        helpItem.submenu = helpMenu
+        mainMenu.addItem(helpItem)
+
         NSApp.mainMenu = mainMenu
         NSApp.windowsMenu = windowMenu
+        NSApp.helpMenu = helpMenu
     }
 }
