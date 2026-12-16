@@ -53,6 +53,11 @@ extension AppEnvironment {
                let item = menuBar.regularItems.first(where: { $0.identifier.rawValue.localizedCaseInsensitiveContains(pieces[1]) }) {
                 menuBar.setSection(section, for: item)
             }
+        case "terminate":
+            // Same path as ⌘Q: should close windows and keep running.
+            NSApp.terminate(nil)
+        case "quit":
+            AppTermination.quit()
         case "dump":
             dumpState(to: argument.isEmpty ? "/tmp/barbarman-state.json" : argument)
         case "snapshot":

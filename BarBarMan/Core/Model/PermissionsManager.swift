@@ -120,6 +120,6 @@ final class PermissionsManager {
         task.executableURL = URL(fileURLWithPath: "/bin/sh")
         task.arguments = ["-c", "sleep 0.6; /usr/bin/open \"\(path)\""]
         try? task.run()
-        NSApp.terminate(nil)
+        AppTermination.quit()
     }
 }

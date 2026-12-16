@@ -60,7 +60,7 @@ struct GeneralSettingsView: View {
                 HStack {
                     Button("Show Welcome Guide…") { environment.showOnboarding() }
                     Spacer()
-                    Button("Quit BarBarMan", role: .destructive) { NSApp.terminate(nil) }
+                    Button("Quit BarBarMan", role: .destructive) { AppTermination.quit() }
                 }
             } footer: {
                 Text("Quitting BarBarMan puts every item back in the menu bar.")

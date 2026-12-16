@@ -513,6 +513,16 @@
         }
       }
     },
+    "Close BarBarMan Windows": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "关闭 BarBarMan 窗口"
+          }
+        }
+      }
+    },
     "Connected": {
       "localizations": {
         "zh-Hans": {

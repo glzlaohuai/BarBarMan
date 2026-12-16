@@ -11,7 +11,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var environment: AppEnvironment?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
-        MainMenuBuilder.install()
+        // BarBarMan lives in the menu bar: never let the system reclaim it just because no
+        // window is open.
+        ProcessInfo.processInfo.disableAutomaticTermination("BarBarMan manages the menu bar")
+        ProcessInfo.processInfo.disableSuddenTermination()
+
+        MainMenuBuilder.install(target: self)
         Task {
             // Two copies managing the same menu bar would fight over it: the newest one wins.
             await Self.terminateOtherInstances()
@@ -36,6 +41,49 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         try? await Task.sleep(for: .milliseconds(300))
     }
 
+    // MARK: Staying alive
+
+    /// Closing BarBarMan's windows never quits it — it keeps running in the menu bar.
+    func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool {
+        false
+    }
+
+    /// BarBarMan only quits when the user explicitly chooses "Quit BarBarMan" (in Settings or
+    /// the menu bar icon's menu). ⌘Q and the Dock's "Quit" just close its windows. Logging out,
+    /// restarting, Activity Monitor, scripts and newer copies of BarBarMan can still quit it.
+    func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
+        if AppTermination.isExplicitQuitRequested { return .terminateNow }
+
+        if let event = NSAppleEventManager.shared().currentAppleEvent,
+           event.eventClass == AppTermination.fourCharCode("aevt"),
+           event.eventID == AppTermination.fourCharCode("quit") {
+            // Log out / restart / shut down carry a reason and must never be blocked.
+            if event.attributeDescriptor(forKeyword: AppTermination.fourCharCode("why?")) != nil {
+                return .terminateNow
+            }
+            // "Quit" from the Dock icon (only shown while a window is open) closes the windows.
+            if let pid = event.attributeDescriptor(forKeyword: AppTermination.fourCharCode("spid"))?.int32Value,
+               NSRunningApplication(processIdentifier: pid)?.bundleIdentifier == "com.apple.dock" {
+                closeWindowsInsteadOfQuitting()
+                return .terminateCancel
+            }
+            return .terminateNow
+        }
+
+        // ⌘Q or the app menu.
+        closeWindowsInsteadOfQuitting()
+        return .terminateCancel
+    }
+
+    @objc func closeWindowsInsteadOfQuitting() {
+        Log.app.info("Quit request without explicit intent; closing windows and staying in the menu bar")
+        environment?.closeAllWindows()
+    }
+
+    @objc func openSettings() {
+        environment?.showSettings()
+    }
+
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
         // Launching the app again (Finder, Spotlight, Raycast…) opens Settings.
         environment?.showSettings()
@@ -47,20 +95,40 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 }
 
+/// The single, explicit way to quit BarBarMan.
+@MainActor
+enum AppTermination {
+    private(set) static var isExplicitQuitRequested = false
+
+    static func quit() {
+        isExplicitQuitRequested = true
+        NSApp.terminate(nil)
+    }
+
+    nonisolated static func fourCharCode(_ code: String) -> UInt32 {
+        code.utf8.reduce(0) { ($0 << 8) | UInt32($1) }
+    }
+}
+
 /// Agent apps have no visible main menu, but a menu is still needed so standard shortcuts
-/// (⌘C/⌘V/⌘A, ⌘W, ⌘Q) work inside BarBarMan's windows.
+/// (⌘C/⌘V/⌘A, ⌘W, ⌘,) work inside BarBarMan's windows.
 @MainActor
 enum MainMenuBuilder {
-    static func install() {
+    static func install(target: AppDelegate) {
         let mainMenu = NSMenu()
 
         let appItem = NSMenuItem()
         let appMenu = NSMenu()
         appMenu.addItem(withTitle: String(localized: "About BarBarMan"), action: #selector(NSApplication.orderFrontStandardAboutPanel(_:)), keyEquivalent: "")
         appMenu.addItem(.separator())
+        let settings = appMenu.addItem(withTitle: String(localized: "Settings…"), action: #selector(AppDelegate.openSettings), keyEquivalent: ",")
+        settings.target = target
+        appMenu.addItem(.separator())
         appMenu.addItem(withTitle: String(localized: "Hide BarBarMan"), action: #selector(NSApplication.hide(_:)), keyEquivalent: "h")
         appMenu.addItem(.separator())
-        appMenu.addItem(withTitle: String(localized: "Quit BarBarMan"), action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+        // BarBarMan keeps running in the menu bar; quitting is done explicitly from Settings.
+        let close = appMenu.addItem(withTitle: String(localized: "Close BarBarMan Windows"), action: #selector(AppDelegate.closeWindowsInsteadOfQuitting), keyEquivalent: "q")
+        close.target = target
         appItem.submenu = appMenu
         mainMenu.addItem(appItem)
 

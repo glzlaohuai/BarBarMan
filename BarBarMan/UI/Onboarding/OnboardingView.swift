@@ -39,6 +39,7 @@ final class OnboardingWindowController: NSObject, NSWindowDelegate {
         let controller = NSHostingController(rootView: OnboardingView(model: model))
         let window = NSWindow(contentViewController: controller)
         window.styleMask = [.titled, .closable, .fullSizeContentView]
+        window.title = String(localized: "Welcome to BarBarMan")
         window.titlebarAppearsTransparent = true
         window.titleVisibility = .hidden
         window.isMovableByWindowBackground = true

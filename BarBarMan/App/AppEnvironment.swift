@@ -71,6 +71,14 @@ final class AppEnvironment {
         onboarding.show()
     }
 
+    /// Closes every BarBarMan window; the app keeps running in the menu bar.
+    func closeAllWindows() {
+        panel.close(animated: false)
+        for window in NSApp.windows where window.isVisible && window.styleMask.contains(.titled) {
+            window.performClose(nil)
+        }
+    }
+
     // MARK: Context menu
 
     private func showContextMenu() {
@@ -145,5 +153,5 @@ private final class MenuTarget: NSObject {
         environment.menuBar.setPaused(!environment.menuBar.isPaused)
     }
     @objc func openSettings() { environment?.showSettings() }
-    @objc func quit() { NSApp.terminate(nil) }
+    @objc func quit() { AppTermination.quit() }
 }
