@@ -2,6 +2,8 @@
 
 > 一个面板，收纳整条菜单栏。 / One panel for your whole menu bar.
 
+官网 / Website: <https://barbarman.hiimobapps.cn/> · [简体中文](https://barbarman.hiimobapps.cn/zh-CN/)
+
 BarBarMan 是一款 macOS 26 菜单栏收纳工具。菜单栏只留下你在意的图标，其余全部收进一个 Liquid Glass 面板；在面板里点任何图标，都会打开它**原生**的菜单或弹窗，和直接在菜单栏里点击完全一致。
 
 ## 功能

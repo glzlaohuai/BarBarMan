@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BarBarMan — one panel for your whole Mac menu bar</title>
+  <meta name="description" content="BarBarMan tucks your macOS menu bar items into one Liquid Glass panel. Click any item in the panel and its own menu opens, exactly as in the menu bar. Free, for macOS 26.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="assets/icon.png">
+  <link rel="apple-touch-icon" href="assets/icon.png">
+  <link rel="canonical" href="https://barbarman.hiimobapps.cn/">
+  <link rel="alternate" hreflang="en" href="https://barbarman.hiimobapps.cn/">
+  <link rel="alternate" hreflang="zh-CN" href="https://barbarman.hiimobapps.cn/zh-CN/">
+  <link rel="alternate" hreflang="x-default" href="https://barbarman.hiimobapps.cn/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://barbarman.hiimobapps.cn/">
+  <meta property="og:title" content="BarBarMan — one panel for your whole menu bar">
+  <meta property="og:description" content="A menu bar organizer for macOS 26. Tuck items into one panel and open them with real clicks. Free.">
+  <meta property="og:image" content="https://barbarman.hiimobapps.cn/assets/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/demo.js" defer></script>
+</head>
+<body>
+
+<!-- Artwork. The demo's items are drawn the way menu bar items are: one colour, so they follow
+     light and dark like template images do. -->
+<svg class="defs" aria-hidden="true" focusable="false">
+  <!-- BarBarMan's own menu bar icon: the "capsule" in GlyphRenderer.swift, same coordinates. -->
+  <symbol id="glyph" viewBox="0 0 18 18"><rect x="1.25" y="4" width="15.5" height="10" rx="5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="5.6" cy="9" r="1.35" fill="currentColor"/><circle cx="9" cy="9" r="1.35" fill="currentColor"/><circle cx="12.4" cy="9" r="1.35" fill="currentColor"/></symbol>
+  <symbol id="heart" viewBox="0 0 16 16"><path d="M8 14.2 6.9 13.2C3.2 9.9 1 7.9 1 5.4 1 3.4 2.6 1.8 4.6 1.8c1.2 0 2.5.6 3.4 1.6.9-1 2.2-1.6 3.4-1.6 2 0 3.6 1.6 3.6 3.6 0 2.5-2.2 4.5-5.9 7.8z"/></symbol>
+
+  <symbol id="f-tuck" viewBox="0 0 24 24"><rect x="2.5" y="3.5" width="19" height="4.5" rx="2.25"/><rect x="8.5" y="11" width="13" height="9.5" rx="2.5"/><path d="M12 14.6h.01M15 14.6h.01M18 14.6h.01M12 17.4h.01M15 17.4h.01"/><path d="M5 8v6.5h1.5"/></symbol>
+  <symbol id="f-menu" viewBox="0 0 24 24"><rect x="3" y="2.5" width="7" height="4.5" rx="2"/><rect x="3" y="9.5" width="16" height="12" rx="2.5"/><path d="M6.5 13.5h9M6.5 17.2h6"/></symbol>
+  <symbol id="f-styles" viewBox="0 0 24 24"><rect x="3" y="3.5" width="8" height="8" rx="2"/><path d="M14.5 5h6.5M14.5 8h6.5M14.5 11h4"/><rect x="3" y="15" width="18" height="5.5" rx="2.75"/></symbol>
+  <symbol id="f-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></symbol>
+  <symbol id="f-layout" viewBox="0 0 24 24"><rect x="3" y="3.5" width="18" height="4.5" rx="2"/><rect x="3" y="10" width="18" height="4.5" rx="2"/><rect x="3" y="16.5" width="18" height="4.5" rx="2" stroke-dasharray="2.2 2.2"/></symbol>
+  <symbol id="f-rules" viewBox="0 0 24 24"><path d="M4 20 14.2 9.8"/><path d="m12.6 8.2 3.2 3.2"/><path d="M17.5 3v4M15.5 5h4M20.5 10.5v2.5M19.25 11.75h2.5M9 3v2.5M7.75 4.25h2.5"/></symbol>
+  <symbol id="f-hide" viewBox="0 0 24 24"><path d="M14.5 4v16"/><path d="M10.5 12h-7"/><path d="m6.5 8.5-3.5 3.5 3.5 3.5"/><rect x="17" y="9.5" width="4.5" height="5" rx="1.5"/></symbol>
+  <symbol id="f-id" viewBox="0 0 24 24"><path d="M3.5 12.2V5A1.5 1.5 0 0 1 5 3.5h7.2l8.3 8.3-8.7 8.7z"/><circle cx="8" cy="8" r="1.4"/></symbol>
+  <symbol id="f-click" viewBox="0 0 24 24"><path d="M6 3.5v14.2l3.9-3.7 2.6 6 2.5-1.1-2.6-5.9 5.4-.3z"/></symbol>
+  <symbol id="f-notch" viewBox="0 0 24 24"><path d="M2.5 5.5H7v2.8a2.2 2.2 0 0 0 2.2 2.2h5.6A2.2 2.2 0 0 0 17 8.3V5.5h4.5"/><rect x="13.5" y="14.5" width="8" height="5" rx="2.5"/><path d="M16 17h.01M19 17h.01"/></symbol>
+  <symbol id="f-bug" viewBox="0 0 24 24"><rect x="7" y="7.5" width="10" height="13" rx="5"/><path d="M9.5 7.5a2.5 2.5 0 0 1 5 0M12 11v9.5M7 13H3.5M20.5 13H17M7.5 17.5l-3 2M16.5 17.5l3 2M7.5 9.5l-3-2M16.5 9.5l3-2"/></symbol>
+  <symbol id="f-idea" viewBox="0 0 24 24"><path d="M9 17.5h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V17.5h5.2v-1.7c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></symbol>
+  <symbol id="f-star" viewBox="0 0 24 24"><path d="m12 3.2 2.7 5.5 6 .9-4.35 4.25 1 6L12 17l-5.35 2.85 1-6L3.3 9.6l6-.9z"/></symbol>
+
+  <symbol id="m-wifi" viewBox="0 0 24 24"><path d="M2.8 9.2a13.5 13.5 0 0 1 18.4 0M5.9 12.4a9 9 0 0 1 12.2 0M9 15.6a4.6 4.6 0 0 1 6 0"/><circle cx="12" cy="18.8" r="1.5" style="fill:currentColor;stroke:none"/></symbol>
+  <symbol id="m-battery" viewBox="0 0 24 24"><rect x="2.5" y="7" width="17" height="10" rx="3"/><path d="M22 10.5v3"/><rect x="5" y="9.5" width="9.5" height="5" rx="1.2" style="fill:currentColor;stroke:none"/></symbol>
+  <symbol id="m-cc" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="6.5" rx="3.25"/><rect x="3" y="13" width="18" height="6.5" rx="3.25"/><circle cx="16.5" cy="7.75" r="1.7" style="fill:currentColor;stroke:none"/><circle cx="7.5" cy="16.25" r="1.7" style="fill:currentColor;stroke:none"/></symbol>
+  <symbol id="m-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/></symbol>
+  <symbol id="m-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.8"/><path d="M10.3 3.2h3.4l.5 2.4 1.6.9 2.3-.8 1.7 2.9-1.8 1.6v1.6l1.8 1.6-1.7 2.9-2.3-.8-1.6.9-.5 2.4h-3.4l-.5-2.4-1.6-.9-2.3.8-1.7-2.9 1.8-1.6v-1.6L4.2 8.6l1.7-2.9 2.3.8 1.6-.9z"/></symbol>
+
+  <symbol id="d-music" viewBox="0 0 24 24"><path d="M9 17.5V5.8l10-2.3v11.8"/><circle cx="6.5" cy="17.5" r="2.5"/><circle cx="16.5" cy="15.3" r="2.5"/></symbol>
+  <symbol id="d-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 17.2h.01M12 17.2h.01"/></symbol>
+  <symbol id="d-weather" viewBox="0 0 24 24"><path d="M9 3v1.4M3.9 5.1l1 1M2.8 10.2h1.4M14.1 5.1l-1 1"/><path d="M5.6 12.6a3.6 3.6 0 1 1 6.4-3.1"/><path d="M9.6 20.5h8.2a3.3 3.3 0 0 0 .3-6.6 4.8 4.8 0 0 0-9.2 1.3 2.7 2.7 0 0 0 .7 5.3z"/></symbol>
+  <symbol id="d-notes" viewBox="0 0 24 24"><rect x="4.5" y="3.5" width="15" height="17" rx="3"/><path d="M8 8.5h8M8 12h8M8 15.5h5"/></symbol>
+  <symbol id="d-timer" viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7"/><path d="M12 13.5V9.8M10 2.8h4M18.3 6.7l1.4-1.4"/></symbol>
+  <symbol id="d-mail" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="3"/><path d="m4 7.2 8 5.9 8-5.9"/></symbol>
+  <symbol id="d-chat" viewBox="0 0 24 24"><path d="M12 4c4.7 0 8.5 3.1 8.5 7s-3.8 7-8.5 7c-.9 0-1.8-.1-2.6-.3L5 19.6l1-3.5C4.4 14.8 3.5 13 3.5 11c0-3.9 3.8-7 8.5-7z"/></symbol>
+  <symbol id="d-clip" viewBox="0 0 24 24"><rect x="5" y="4.5" width="14" height="16" rx="3"/><rect x="9" y="2.8" width="6" height="3.4" rx="1.2"/><path d="M8.5 11h7M8.5 14.5h5"/></symbol>
+
+  <!-- A window on the desk, so the glass has something to blur. Colours come from .desk-win. -->
+  <symbol id="art-window" viewBox="0 0 520 340">
+    <rect width="520" height="340" style="fill:var(--w-bg)"/>
+    <rect width="520" height="36" style="fill:var(--w-bar)"/>
+    <circle cx="20" cy="18" r="6" fill="#ff5f57"/><circle cx="40" cy="18" r="6" fill="#febc2e"/><circle cx="60" cy="18" r="6" fill="#28c840"/>
+    <rect x="210" y="13" width="100" height="10" rx="5" style="fill:var(--w-line)"/>
+    <rect y="36" width="132" height="304" style="fill:var(--w-side)"/>
+    <rect x="16" y="54" width="72" height="9" rx="4.5" fill="#7b8ff5"/>
+    <rect x="16" y="76" width="86" height="8" rx="4" style="fill:var(--w-line)"/>
+    <rect x="16" y="96" width="62" height="8" rx="4" style="fill:var(--w-line)"/>
+    <rect x="16" y="116" width="78" height="8" rx="4" style="fill:var(--w-line)"/>
+    <rect x="16" y="136" width="54" height="8" rx="4" style="fill:var(--w-line)"/>
+    <rect x="158" y="58" width="176" height="14" rx="7" style="fill:var(--w-strong)"/>
+    <rect x="158" y="90" width="322" height="8" rx="4" style="fill:var(--w-line)"/>
+    <rect x="158" y="108" width="296" height="8" rx="4" style="fill:var(--w-line)"/>
+    <rect x="158" y="126" width="236" height="8" rx="4" style="fill:var(--w-line)"/>
+    <rect x="158" y="156" width="152" height="98" rx="10" fill="#ffb86b"/>
+    <circle cx="276" cy="186" r="14" fill="#fff" opacity=".55"/>
+    <path d="M158 236l40-34 30 22 28-18 54 30v8a10 10 0 0 1-10 10H168a10 10 0 0 1-10-10z" fill="#ff7e8a" opacity=".9"/>
+    <rect x="324" y="156" width="152" height="98" rx="10" fill="#8fd3c7"/>
+    <rect x="340" y="174" width="80" height="9" rx="4.5" fill="#fff" opacity=".8"/>
+    <rect x="340" y="192" width="112" height="7" rx="3.5" fill="#fff" opacity=".55"/>
+    <rect x="340" y="207" width="96" height="7" rx="3.5" fill="#fff" opacity=".55"/>
+    <rect x="158" y="276" width="300" height="8" rx="4" style="fill:var(--w-line)"/>
+    <rect x="158" y="294" width="220" height="8" rx="4" style="fill:var(--w-line)"/>
+  </symbol>
+</svg>
+
+<header class="wrap nav">
+  <a class="brand" href="./"><img src="assets/icon.png" alt="" width="30" height="30">BarBarMan</a>
+  <a class="nav-link sponsor-link" href="https://github.com/sponsors/glzlaohuai"><svg class="heart" aria-hidden="true"><use href="#heart"/></svg>Sponsor</a>
+  <a class="nav-link" href="zh-CN/" lang="zh-CN" hreflang="zh-CN">简体中文</a>
+  <a class="btn btn-primary btn-small nav-hide" href="https://github.com/glzlaohuai/BarBarMan/releases/latest">Download</a>
+</header>
+
+<main>
+  <section class="wrap hero">
+    <img class="hero-icon" src="assets/icon.png" alt="" width="80" height="80">
+    <h1>One panel for your whole menu bar.</h1>
+    <p class="lead">BarBarMan keeps the menu bar items you care about and tucks the rest into a Liquid Glass panel. Click anything in the panel and its own menu opens, exactly as if you had clicked it in the menu bar.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="https://github.com/glzlaohuai/BarBarMan/releases/latest">Download for macOS</a>
+    </div>
+    <p class="fineprint">Free · macOS 26 or later · Apple silicon and Intel</p>
+
+    <div class="demo">
+      <div class="stage is-open" data-demo data-style="grid" role="group" aria-label="Demo of the BarBarMan panel">
+        <div class="desk">
+          <div class="desk-win" aria-hidden="true"><svg viewBox="0 0 520 340" preserveAspectRatio="none"><use href="#art-window"/></svg></div>
+
+          <div class="menubar">
+            <i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i>
+            <div class="mb-right">
+              <svg class="mb-ico mb-pin" viewBox="0 0 24 24" aria-hidden="true"><use href="#m-battery"/></svg>
+              <svg class="mb-ico mb-pin" viewBox="0 0 24 24" aria-hidden="true"><use href="#m-wifi"/></svg>
+              <span class="mb-temp" data-temp aria-hidden="true" hidden><svg class="mb-ico" viewBox="0 0 24 24"><use href="#d-music"/></svg></span>
+              <button class="mb-glyph" type="button" data-glyph aria-label="BarBarMan" aria-expanded="true" aria-controls="demo-panel"><svg viewBox="0 0 18 18" aria-hidden="true"><use href="#glyph"/></svg></button>
+              <svg class="mb-ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#m-cc"/></svg>
+              <span class="mb-clock" aria-hidden="true">Thu 10:24</span>
+            </div>
+          </div>
+
+          <div class="panel" id="demo-panel" data-panel role="region" aria-label="BarBarMan panel">
+            <label class="search">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#f-search"/></svg>
+              <input type="search" data-search placeholder="Search menu bar items" aria-label="Search menu bar items" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go">
+            </label>
+            <div class="tiles" data-tiles>
+              <button class="tile" type="button" data-icon="#d-music" data-keys="music player song" data-menu="Play|Next Track|Previous Track|Open Music"><span class="tile-art"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#d-music"/></svg></span><span class="tile-name">Music</span></button>
+              <button class="tile" type="button" data-icon="#d-calendar" data-keys="calendar events date" data-menu="Today: 3 Events|10:30 Stand-up|14:00 Design Review|Open Calendar"><span class="tile-art"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#d-calendar"/></svg></span><span class="tile-name">Calendar</span></button>
+              <button class="tile" type="button" data-icon="#d-weather" data-keys="weather forecast" data-menu="Hangzhou, 21°|Sunny All Day|Open Weather"><span class="tile-art"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#d-weather"/></svg></span><span class="tile-name">Weather</span></button>
+              <button class="tile" type="button" data-icon="#d-notes" data-keys="notes memo" data-menu="New Note|Quick Note|Open Notes"><span class="tile-art"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#d-notes"/></svg></span><span class="tile-name">Notes</span></button>
+              <button class="tile" type="button" data-icon="#d-timer" data-keys="timer focus pomodoro" data-menu="Focus for 25 Minutes|Break for 5 Minutes|Reset"><span class="tile-art"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#d-timer"/></svg></span><span class="tile-name">Timer</span></button>
+              <button class="tile" type="button" data-icon="#d-mail" data-keys="mail email inbox" data-menu="2 Unread|Check for New Mail|Open Mail"><span class="tile-art"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#d-mail"/></svg></span><span class="tile-name">Mail</span></button>
+              <button class="tile" type="button" data-icon="#d-chat" data-keys="chat messages" data-menu="Do Not Disturb|Open Chat|Quit"><span class="tile-art"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#d-chat"/></svg></span><span class="tile-name">Chat</span></button>
+              <button class="tile is-new" type="button" data-icon="#d-clip" data-keys="clipboard paste history" data-menu="Show History|Clear History|Settings…"><span class="tile-art"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#d-clip"/></svg></span><span class="tile-name">Clipboard</span></button>
+            </div>
+            <p class="empty" data-empty data-template="No Results for “%@”" hidden></p>
+            <div class="foot">
+              <span>8 items</span>
+              <span class="foot-ic" aria-hidden="true"><span class="fic"><svg viewBox="0 0 24 24"><use href="#m-grid"/></svg></span><span class="fic"><svg viewBox="0 0 24 24"><use href="#m-gear"/></svg></span></span>
+            </div>
+          </div>
+
+          <div class="popmenu" data-popmenu role="menu" aria-label="Menu of the item" hidden></div>
+        </div>
+      </div>
+
+      <div class="demo-caption">
+        <p class="demo-hint">Click <svg class="inline-glyph" viewBox="0 0 18 18" role="img" aria-label="BarBarMan’s icon"><use href="#glyph"/></svg> in the menu bar to open or close the panel. Type to search, choose with the arrow keys and <kbd>Return</kbd>, or click an item to open its menu.</p>
+        <div class="style-switch" data-style-switch hidden>
+          <span id="style-label">Panel style</span>
+          <span class="seg" role="group" aria-labelledby="style-label">
+            <button type="button" data-style-btn="grid" aria-pressed="true">Grid</button>
+            <button type="button" data-style-btn="list" aria-pressed="false">List</button>
+            <button type="button" data-style-btn="bar" aria-pressed="false">Bar</button>
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" aria-labelledby="features">
+    <div class="section-head">
+      <h2 id="features">Tidy, and nothing lost.</h2>
+      <p>Every item keeps working exactly as before. It just waits in the panel until you need it.</p>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#f-tuck"/></svg>
+        <h3>Tucked away in one click</h3>
+        <p>Everything except the items you keep goes into the panel, including the ones a notch would otherwise swallow.</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#f-menu"/></svg>
+        <h3>Real clicks, real menus</h3>
+        <p>Left-click, right-click or <kbd>⌥</kbd>-click an item in the panel and its own menu or popover opens, in the same place and with the same highlight.</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#f-styles"/></svg>
+        <h3>Grid, List or Bar</h3>
+        <p>Three panel styles. Items look exactly as they do in the menu bar, live, and template icons follow light and dark.</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#f-search"/></svg>
+        <h3>Just start typing</h3>
+        <p>Open the panel and type to filter; the arrow keys and <kbd>Return</kbd> do the rest. Pinyin works too: <code>wx</code> finds 微信.</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#f-layout"/></svg>
+        <h3>Your layout</h3>
+        <p>Drag items between Menu Bar, Panel and Hidden in Settings. Changes apply at once, and any item can be renamed.</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#f-rules"/></svg>
+        <h3>Smart Rules</h3>
+        <p>Bring items back to the menu bar while something holds: low battery, power, a Wi‑Fi network, an app running or in front, an external display, the time of day.</p>
+      </div>
+    </div>
+    <p class="footnote">Also: new items arrive in the panel with a dot until you have seen them. Tucking can be paused at any time, BarBarMan can start at login, its own icon comes in four styles, and it speaks English and Simplified Chinese.</p>
+  </section>
+
+  <section class="wrap section" aria-labelledby="how">
+    <div class="section-head">
+      <h2 id="how">How it works.</h2>
+      <p>The macOS 26 menu bar, from left to right, the way BarBarMan arranges it.</p>
+    </div>
+    <div class="anatomy" role="img" aria-label="The menu bar from left to right: tucked items, BarBarMan’s separator, always-visible items, BarBarMan’s icon, Control Center, the clock.">
+      <span class="tuck">Tucked items …</span>
+      <span class="sep"></span>
+      <span>Always-visible items</span>
+      <span class="glyph"><svg class="inline-glyph" viewBox="0 0 18 18" aria-hidden="true"><use href="#glyph"/></svg>BarBarMan</span>
+      <span>Control Center</span>
+      <span>Clock</span>
+    </div>
+    <div class="cards four">
+      <div class="card">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#f-hide"/></svg>
+        <h3>Out of sight</h3>
+        <p>BarBarMan owns an invisible separator. To tuck items away, it grows 10,000 points wide and pushes everything on its left off the screen.</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#f-id"/></svg>
+        <h3>Whose item is whose</h3>
+        <p>On macOS 26 every menu bar item is a window owned by Control Center. BarBarMan matches each one with its app through Accessibility.</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#f-click"/></svg>
+        <h3>A genuine click</h3>
+        <p>Pick an item and BarBarMan moves it next to its own icon for a moment, then clicks it for real. When the menu closes, the item goes back.</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#f-notch"/></svg>
+        <h3>Never under the notch</h3>
+        <p>BarBarMan’s icon sits right beside Control Center, so the notch can never hide it, however full your menu bar gets.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" aria-labelledby="shots">
+    <div class="section-head">
+      <h2 id="shots">On a real menu bar.</h2>
+      <p>The three panel styles and the settings behind them, captured on macOS 26 in dark mode.</p>
+    </div>
+    <div class="shots">
+      <figure class="shot shot-desk">
+        <div class="shot-screen"><img src="assets/shots/panel-grid.png" alt="The panel in the Grid style: a search field above two rows of menu bar items with their names." width="540" height="288" loading="lazy"></div>
+        <figcaption>Grid, the default.</figcaption>
+      </figure>
+      <figure class="shot shot-desk">
+        <div class="shot-screen"><img src="assets/shots/panel-list.png" alt="The panel in the List style: one row per item, with its name in full." width="376" height="530" loading="lazy"></div>
+        <figcaption>List: names in full.</figcaption>
+      </figure>
+      <figure class="shot shot-desk">
+        <div class="shot-screen"><img src="assets/shots/panel-bar.png" alt="The panel in the Bar style: a slim strip of item icons." width="506" height="94" loading="lazy"></div>
+        <figcaption>Bar: a slim strip of icons.</figcaption>
+      </figure>
+    </div>
+    <div class="shots shots-two">
+      <figure class="shot">
+        <div class="shot-screen"><img src="assets/shots/appearance.webp" alt="Settings, Appearance: choosing the Grid, List or Bar style and how items are shown." width="700" height="431" loading="lazy"></div>
+        <figcaption>Appearance: panel style, and how items are shown.</figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="shot-screen"><img src="assets/shots/layout.webp" alt="Settings, Layout: a menu bar preview above the Menu Bar, Panel and Hidden sections." width="700" height="431" loading="lazy"></div>
+        <figcaption>Layout: drag items between Menu Bar, Panel and Hidden.</figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="shot-screen"><img src="assets/shots/rules.webp" alt="Settings, Smart Rules: ideas such as Low battery, On a specific Wi‑Fi, External display and Working hours." width="700" height="431" loading="lazy"></div>
+        <figcaption>Smart Rules: the right items at the right time.</figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="shot-screen"><img src="assets/shots/support.webp" alt="Settings, Support &amp; Feedback: sponsoring, starring on GitHub, reporting a bug and requesting a feature." width="700" height="431" loading="lazy"></div>
+        <figcaption>Support &amp; Feedback: one click to a bug report or an idea.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="wrap section" aria-labelledby="privacy">
+    <div class="section-head">
+      <h2 id="privacy">It keeps to itself.</h2>
+      <p>A tool that can see your whole menu bar should have nothing to say about it to anyone.</p>
+    </div>
+    <div class="duo">
+      <div class="card">
+        <ul class="plain-list">
+          <li><b>No network, no analytics, no account</b>BarBarMan never connects to the internet. The feedback and sponsor buttons only open a page in your browser.</li>
+          <li><b>Everything stays on your Mac</b>Settings, the names you give items and the cached pictures of items are kept on your Mac and nowhere else.</li>
+          <li><b>Bug reports show you everything first</b>Report a Bug opens a GitHub form with your BarBarMan and macOS versions filled in. No personal information, no names of your apps or items, and nothing is sent until you submit it.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <ul class="plain-list">
+          <li><b>Accessibility <span class="tag">Required</span></b>To see which app each menu bar item belongs to, rearrange items, and open them for you with a genuine click.</li>
+          <li><b>Screen Recording <span class="tag">Recommended</span></b>To read item names and show each item’s live appearance in the panel. Without it, app icons are shown instead.</li>
+          <li><b>Location Services <span class="tag">Optional</span></b>Only for Smart Rules that check the Wi‑Fi network: macOS requires it to read the network’s name.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="footnote">About the purple indicator: macOS shows it in the menu bar whenever an app captures screen content. BarBarMan only captures the small windows of menu bar items, and only while the panel or Settings is open.</p>
+  </section>
+
+  <section class="wrap section" aria-labelledby="limits">
+    <div class="section-head">
+      <h2 id="limits">What it does not do.</h2>
+      <p>Better to read it here than to find out later.</p>
+    </div>
+    <ul class="limits">
+      <li>It needs macOS 26. The way it tucks items away relies on how the menu bar works there.</li>
+      <li>A few items built with Electron ignore synthetic clicks. For those, BarBarMan uses the Accessibility “press” action instead.</li>
+      <li>If a display is arranged to the left of your main display, the positions of tucked items fall inside it. This does not affect how BarBarMan works.</li>
+      <li>It is not on the Mac App Store: tools like this cannot work inside the App Sandbox.</li>
+    </ul>
+  </section>
+
+  <section class="wrap section get" aria-labelledby="get">
+    <div class="section-head">
+      <h2 id="get">Three steps, then a tidy menu bar.</h2>
+    </div>
+    <ol class="steps">
+      <li><b>Download</b> the latest <code>.dmg</code> from GitHub Releases.</li>
+      <li><b>Drag</b> BarBarMan into Applications.</li>
+      <li><b>Open it.</b> A short welcome guide walks you through the permissions. After that, one click on its icon brings up everything that is tucked away.</li>
+    </ol>
+    <div class="actions">
+      <a class="btn btn-primary" href="https://github.com/glzlaohuai/BarBarMan/releases/latest">Download for macOS</a>
+      <a class="btn btn-outline" href="https://github.com/glzlaohuai/BarBarMan/releases">What’s new</a>
+    </div>
+    <p class="fineprint">It lives in the menu bar and has no Dock icon.</p>
+  </section>
+
+  <section class="wrap section" aria-labelledby="feedback">
+    <div class="section-head">
+      <h2 id="feedback">Found a bug? Have an idea?</h2>
+      <p>Both go to GitHub Issues. From inside the app, under Settings › Support &amp; Feedback or by right-clicking BarBarMan’s icon, the form opens with your BarBarMan and macOS versions already filled in. A free GitHub account is required.</p>
+    </div>
+    <div class="cards feedback-cards">
+      <a class="card card-link" href="https://github.com/glzlaohuai/BarBarMan/issues/new?template=bug_report.yml">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#f-bug"/></svg>
+        <h3>Report a Bug</h3>
+        <p>Something isn’t working as expected.</p>
+      </a>
+      <a class="card card-link" href="https://github.com/glzlaohuai/BarBarMan/issues/new?template=feature_request.yml">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#f-idea"/></svg>
+        <h3>Request a Feature</h3>
+        <p>Suggest a new feature or an improvement.</p>
+      </a>
+      <a class="card card-link" href="https://github.com/glzlaohuai/BarBarMan/issues">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#f-search"/></svg>
+        <h3>Known Issues</h3>
+        <p>See what has been reported already.</p>
+      </a>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="sponsor" id="sponsor" aria-labelledby="sponsor-title">
+      <svg class="heart" aria-hidden="true"><use href="#heart"/></svg>
+      <h2 id="sponsor-title">Free to use.</h2>
+      <p>BarBarMan costs nothing. If it keeps your menu bar tidy, you can sponsor its development. It helps BarBarMan keep up with every new version of macOS.</p>
+      <div class="actions">
+        <a class="btn btn-sponsor" href="https://github.com/sponsors/glzlaohuai"><svg class="heart" aria-hidden="true"><use href="#heart"/></svg>Sponsor BarBarMan</a>
+        <a class="btn btn-outline" href="https://github.com/glzlaohuai/BarBarMan"><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><use href="#f-star"/></svg>Star on GitHub</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="wrap footer">
+  <div class="footer-row">
+    <span class="push">© 2026 Liu Lifeng</span>
+    <a href="https://github.com/glzlaohuai/BarBarMan/releases">Releases</a>
+    <a href="https://github.com/glzlaohuai/BarBarMan/issues">Issues</a>
+    <a href="https://github.com/glzlaohuai/BarBarMan">GitHub</a>
+    <a href="https://github.com/sponsors/glzlaohuai">Sponsor</a>
+    <a href="zh-CN/" lang="zh-CN" hreflang="zh-CN">简体中文</a>
+  </div>
+  <p>This page sets no cookies and loads nothing from anyone else.</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BarBarMan — 一个面板，收纳整条菜单栏</title>
+  <meta name="description" content="BarBarMan 把 macOS 菜单栏上的图标收进一个 Liquid Glass 面板。点面板里的任何图标，都会打开它自己的菜单，和在菜单栏里直接点击一模一样。免费，支持 macOS 26。">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="../assets/icon.png">
+  <link rel="apple-touch-icon" href="../assets/icon.png">
+  <link rel="canonical" href="https://barbarman.hiimobapps.cn/zh-CN/">
+  <link rel="alternate" hreflang="en" href="https://barbarman.hiimobapps.cn/">
+  <link rel="alternate" hreflang="zh-CN" href="https://barbarman.hiimobapps.cn/zh-CN/">
+  <link rel="alternate" hreflang="x-default" href="https://barbarman.hiimobapps.cn/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://barbarman.hiimobapps.cn/zh-CN/">
+  <meta property="og:title" content="BarBarMan — 一个面板，收纳整条菜单栏">
+  <meta property="og:description" content="macOS 26 菜单栏收纳工具。把图标收进一个面板，再用真实的点击打开它们。免费。">
+  <meta property="og:image" content="https://barbarman.hiimobapps.cn/assets/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/demo.js" defer></script>
+</head>
+<body>
+
+<!-- Artwork. The demo's items are drawn the way menu bar items are: one colour, so they follow
+     light and dark like template images do. -->
+<svg class="defs" aria-hidden="true" focusable="false">
+  <!-- BarBarMan's own menu bar icon: the "capsule" in GlyphRenderer.swift, same coordinates. -->
+  <symbol id="glyph" viewBox="0 0 18 18"><rect x="1.25" y="4" width="15.5" height="10" rx="5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="5.6" cy="9" r="1.35" fill="currentColor"/><circle cx="9" cy="9" r="1.35" fill="currentColor"/><circle cx="12.4" cy="9" r="1.35" fill="currentColor"/></symbol>
+  <symbol id="heart" viewBox="0 0 16 16"><path d="M8 14.2 6.9 13.2C3.2 9.9 1 7.9 1 5.4 1 3.4 2.6 1.8 4.6 1.8c1.2 0 2.5.6 3.4 1.6.9-1 2.2-1.6 3.4-1.6 2 0 3.6 1.6 3.6 3.6 0 2.5-2.2 4.5-5.9 7.8z"/></symbol>
+
+  <symbol id="f-tuck" viewBox="0 0 24 24"><rect x="2.5" y="3.5" width="19" height="4.5" rx="2.25"/><rect x="8.5" y="11" width="13" height="9.5" rx="2.5"/><path d="M12 14.6h.01M15 14.6h.01M18 14.6h.01M12 17.4h.01M15 17.4h.01"/><path d="M5 8v6.5h1.5"/></symbol>
+  <symbol id="f-menu" viewBox="0 0 24 24"><rect x="3" y="2.5" width="7" height="4.5" rx="2"/><rect x="3" y="9.5" width="16" height="12" rx="2.5"/><path d="M6.5 13.5h9M6.5 17.2h6"/></symbol>
+  <symbol id="f-styles" viewBox="0 0 24 24"><rect x="3" y="3.5" width="8" height="8" rx="2"/><path d="M14.5 5h6.5M14.5 8h6.5M14.5 11h4"/><rect x="3" y="15" width="18" height="5.5" rx="2.75"/></symbol>
+  <symbol id="f-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></symbol>
+  <symbol id="f-layout" viewBox="0 0 24 24"><rect x="3" y="3.5" width="18" height="4.5" rx="2"/><rect x="3" y="10" width="18" height="4.5" rx="2"/><rect x="3" y="16.5" width="18" height="4.5" rx="2" stroke-dasharray="2.2 2.2"/></symbol>
+  <symbol id="f-rules" viewBox="0 0 24 24"><path d="M4 20 14.2 9.8"/><path d="m12.6 8.2 3.2 3.2"/><path d="M17.5 3v4M15.5 5h4M20.5 10.5v2.5M19.25 11.75h2.5M9 3v2.5M7.75 4.25h2.5"/></symbol>
+  <symbol id="f-hide" viewBox="0 0 24 24"><path d="M14.5 4v16"/><path d="M10.5 12h-7"/><path d="m6.5 8.5-3.5 3.5 3.5 3.5"/><rect x="17" y="9.5" width="4.5" height="5" rx="1.5"/></symbol>
+  <symbol id="f-id" viewBox="0 0 24 24"><path d="M3.5 12.2V5A1.5 1.5 0 0 1 5 3.5h7.2l8.3 8.3-8.7 8.7z"/><circle cx="8" cy="8" r="1.4"/></symbol>
+  <symbol id="f-click" viewBox="0 0 24 24"><path d="M6 3.5v14.2l3.9-3.7 2.6 6 2.5-1.1-2.6-5.9 5.4-.3z"/></symbol>
+  <symbol id="f-notch" viewBox="0 0 24 24"><path d="M2.5 5.5H7v2.8a2.2 2.2 0 0 0 2.2 2.2h5.6A2.2 2.2 0 0 0 17 8.3V5.5h4.5"/><rect x="13.5" y="14.5" width="8" height="5" rx="2.5"/><path d="M16 17h.01M19 17h.01"/></symbol>
+  <symbol id="f-bug" viewBox="0 0 24 24"><rect x="7" y="7.5" width="10" height="13" rx="5"/><path d="M9.5 7.5a2.5 2.5 0 0 1 5 0M12 11v9.5M7 13H3.5M20.5 13H17M7.5 17.5l-3 2M16.5 17.5l3 2M7.5 9.5l-3-2M16.5 9.5l3-2"/></symbol>
+  <symbol id="f-idea" viewBox="0 0 24 24"><path d="M9 17.5h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V17.5h5.2v-1.7c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></symbol>
+  <symbol id="f-star" viewBox="0 0 24 24"><path d="m12 3.2 2.7 5.5 6 .9-4.35 4.25 1 6L12 17l-5.35 2.85 1-6L3.3 9.6l6-.9z"/></symbol>
+
+  <symbol id="m-wifi" viewBox="0 0 24 24"><path d="M2.8 9.2a13.5 13.5 0 0 1 18.4 0M5.9 12.4a9 9 0 0 1 12.2 0M9 15.6a4.6 4.6 0 0 1 6 0"/><circle cx="12" cy="18.8" r="1.5" style="fill:currentColor;stroke:none"/></symbol>
+  <symbol id="m-battery" viewBox="0 0 24 24"><rect x="2.5" y="7" width="17" height="10" rx="3"/><path d="M22 10.5v3"/><rect x="5" y="9.5" width="9.5" height="5" rx="1.2" style="fill:currentColor;stroke:none"/></symbol>
+  <symbol id="m-cc" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="6.5" rx="3.25"/><rect x="3" y="13" width="18" height="6.5" rx="3.25"/><circle cx="16.5" cy="7.75" r="1.7" style="fill:currentColor;stroke:none"/><circle cx="7.5" cy="16.25" r="1.7" style="fill:currentColor;stroke:none"/></symbol>
+  <symbol id="m-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/></symbol>
+  <symbol id="m-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.8"/><path d="M10.3 3.2h3.4l.5 2.4 1.6.9 2.3-.8 1.7 2.9-1.8 1.6v1.6l1.8 1.6-1.7 2.9-2.3-.8-1.6.9-.5 2.4h-3.4l-.5-2.4-1.6-.9-2.3.8-1.7-2.9 1.8-1.6v-1.6L4.2 8.6l1.7-2.9 2.3.8 1.6-.9z"/></symbol>
+
+  <symbol id="d-music" viewBox="0 0 24 24"><path d="M9 17.5V5.8l10-2.3v11.8"/><circle cx="6.5" cy="17.5" r="2.5"/><circle cx="16.5" cy="15.3" r="2.5"/></symbol>
+  <symbol id="d-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 17.2h.01M12 17.2h.01"/></symbol>
+  <symbol id="d-weather" viewBox="0 0 24 24"><path d="M9 3v1.4M3.9 5.1l1 1M2.8 10.2h1.4M14.1 5.1l-1 1"/><path d="M5.6 12.6a3.6 3.6 0 1 1 6.4-3.1"/><path d="M9.6 20.5h8.2a3.3 3.3 0 0 0 .3-6.6 4.8 4.8 0 0 0-9.2 1.3 2.7 2.7 0 0 0 .7 5.3z"/></symbol>
+  <symbol id="d-notes" viewBox="0 0 24 24"><rect x="4.5" y="3.5" width="15" height="17" rx="3"/><path d="M8 8.5h8M8 12h8M8 15.5h5"/></symbol>
+  <symbol id="d-timer" viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7"/><path d="M12 13.5V9.8M10 2.8h4M18.3 6.7l1.4-1.4"/></symbol>
+  <symbol id="d-mail" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="3"/><path d="m4 7.2 8 5.9 8-5.9"/></symbol>
+  <symbol id="d-chat" viewBox="0 0 24 24"><path d="M12 4c4.7 0 8.5 3.1 8.5 7s-3.8 7-8.5 7c-.9 0-1.8-.1-2.6-.3L5 19.6l1-3.5C4.4 14.8 3.5 13 3.5 11c0-3.9 3.8-7 8.5-7z"/></symbol>
+  <symbol id="d-clip" viewBox="0 0 24 24"><rect x="5" y="4.5" width="14" height="16" rx="3"/><rect x="9" y="2.8" width="6" height="3.4" rx="1.2"/><path d="M8.5 11h7M8.5 14.5h5"/></symbol>
+
+  <!-- A window on the desk, so the glass has something to blur. Colours come from .desk-win. -->
+  <symbol id="art-window" viewBox="0 0 520 340">
+    <rect width="520" height="340" style="fill:var(--w-bg)"/>
+    <rect width="520" height="36" style="fill:var(--w-bar)"/>
+    <circle cx="20" cy="18" r="6" fill="#ff5f57"/><circle cx="40" cy="18" r="6" fill="#febc2e"/><circle cx="60" cy="18" r="6" fill="#28c840"/>
+    <rect x="210" y="13" width="100" height="10" rx="5" style="fill:var(--w-line)"/>
+    <rect y="36" width="132" height="304" style="fill:var(--w-side)"/>
+    <rect x="16" y="54" width="72" height="9" rx="4.5" fill="#7b8ff5"/>
+    <rect x="16" y="76" width="86" height="8" rx="4" style="fill:var(--w-line)"/>
+    <rect x="16" y="96" width="62" height="8" rx="4" style="fill:var(--w-line)"/>
+    <rect x="16" y="116" width="78" height="8" rx="4" style="fill:var(--w-line)"/>
+    <rect x="16" y="136" width="54" height="8" rx="4" style="fill:var(--w-line)"/>
+    <rect x="158" y="58" width="176" height="14" rx="7" style="fill:var(--w-strong)"/>
+    <rect x="158" y="90" width="322" height="8" rx="4" style="fill:var(--w-line)"/>
+    <rect x="158" y="108" width="296" height="8" rx="4" style="fill:var(--w-line)"/>
+    <rect x="158" y="126" width="236" height="8" rx="4" style="fill:var(--w-line)"/>
+    <rect x="158" y="156" width="152" height="98" rx="10" fill="#ffb86b"/>
+    <circle cx="276" cy="186" r="14" fill="#fff" opacity=".55"/>
+    <path d="M158 236l40-34 30 22 28-18 54 30v8a10 10 0 0 1-10 10H168a10 10 0 0 1-10-10z" fill="#ff7e8a" opacity=".9"/>
+    <rect x="324" y="156" width="152" height="98" rx="10" fill="#8fd3c7"/>
+    <rect x="340" y="174" width="80" height="9" rx="4.5" fill="#fff" opacity=".8"/>
+    <rect x="340" y="192" width="112" height="7" rx="3.5" fill="#fff" opacity=".55"/>
+    <rect x="340" y="207" width="96" height="7" rx="3.5" fill="#fff" opacity=".55"/>
+    <rect x="158" y="276" width="300" height="8" rx="4" style="fill:var(--w-line)"/>
+    <rect x="158" y="294" width="220" height="8" rx="4" style="fill:var(--w-line)"/>
+  </symbol>
+</svg>
+
+<header class="wrap nav">
+  <a class="brand" href="../"><img src="../assets/icon.png" alt="" width="30" height="30">BarBarMan</a>
+  <a class="nav-link sponsor-link" href="https://github.com/sponsors/glzlaohuai"><svg class="heart" aria-hidden="true"><use href="#heart"/></svg>赞助</a>
+  <a class="nav-link" href="../" lang="en" hreflang="en">English</a>
+  <a class="btn btn-primary btn-small nav-hide" href="https://github.com/glzlaohuai/BarBarMan/releases/latest">下载</a>
+</header>
+
+<main>
+  <section class="wrap hero">
+    <img class="hero-icon" src="../assets/icon.png" alt="" width="80" height="80">
+    <h1><span class="clause">一个面板，</span><span class="clause">收纳整条菜单栏。</span></h1>
+    <p class="lead">BarBarMan 只留下你在意的菜单栏图标，其余全部收进一个 Liquid Glass 面板。点面板里的任何图标，都会打开它自己的菜单——和在菜单栏里直接点击完全一样。</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="https://github.com/glzlaohuai/BarBarMan/releases/latest">下载 macOS 版</a>
+    </div>
+    <p class="fineprint">免费 · 需要 macOS 26 或更高版本 · 支持 Apple 芯片和 Intel</p>
+
+    <div class="demo">
+      <div class="stage is-open" data-demo data-style="grid" role="group" aria-label="BarBarMan 面板演示">
+        <div class="desk">
+          <div class="desk-win" aria-hidden="true"><svg viewBox="0 0 520 340" preserveAspectRatio="none"><use href="#art-window"/></svg></div>
+
+          <div class="menubar">
+            <i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i>
+            <div class="mb-right">
+              <svg class="mb-ico mb-pin" viewBox="0 0 24 24" aria-hidden="true"><use href="#m-battery"/></svg>
+              <svg class="mb-ico mb-pin" viewBox="0 0 24 24" aria-hidden="true"><use href="#m-wifi"/></svg>
+              <span class="mb-temp" data-temp aria-hidden="true" hidden><svg class="mb-ico" viewBox="0 0 24 24"><use href="#d-music"/></svg></span>
+              <button class="mb-glyph" type="button" data-glyph aria-label="BarBarMan" aria-expanded="true" aria-controls="demo-panel"><svg viewBox="0 0 18 18" aria-hidden="true"><use href="#glyph"/></svg></button>
+              <svg class="mb-ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#m-cc"/></svg>
+              <span class="mb-clock" aria-hidden="true">周四 10:24</span>
+            </div>
+          </div>
+
+          <div class="panel" id="demo-panel" data-panel role="region" aria-label="BarBarMan 面板">
+            <label class="search">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#f-search"/></svg>
+              <input type="search" data-search placeholder="搜索菜单栏图标" aria-label="搜索菜单栏图标" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go">
+            </label>
+            <div class="tiles" data-tiles>
+              <button class="tile" type="button" data-icon="#d-music" data-keys="yinyue yy music" data-menu="播放|下一首|上一首|打开“音乐”"><span class="tile-art"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#d-music"/></svg></span><span class="tile-name">音乐</span></button>
+              <button class="tile" type="button" data-icon="#d-calendar" data-keys="rili rl calendar" data-menu="今天：3 个日程|10:30 站会|14:00 设计评审|打开“日历”"><span class="tile-art"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#d-calendar"/></svg></span><span class="tile-name">日历</span></button>
+              <button class="tile" type="button" data-icon="#d-weather" data-keys="tianqi tq weather" data-menu="杭州，21°|全天晴|打开“天气”"><span class="tile-art"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#d-weather"/></svg></span><span class="tile-name">天气</span></button>
+              <button class="tile" type="button" data-icon="#d-notes" data-keys="beiwanglu bwl notes" data-menu="新建备忘录|快速备忘录|打开“备忘录”"><span class="tile-art"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#d-notes"/></svg></span><span class="tile-name">备忘录</span></button>
+              <button class="tile" type="button" data-icon="#d-timer" data-keys="jishiqi jsq timer" data-menu="专注 25 分钟|休息 5 分钟|重置"><span class="tile-art"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#d-timer"/></svg></span><span class="tile-name">计时器</span></button>
+              <button class="tile" type="button" data-icon="#d-mail" data-keys="youjian yj mail" data-menu="2 封未读|检查新邮件|打开“邮件”"><span class="tile-art"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#d-mail"/></svg></span><span class="tile-name">邮件</span></button>
+              <button class="tile" type="button" data-icon="#d-chat" data-keys="liaotian lt chat" data-menu="勿扰模式|打开聊天|退出"><span class="tile-art"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#d-chat"/></svg></span><span class="tile-name">聊天</span></button>
+              <button class="tile is-new" type="button" data-icon="#d-clip" data-keys="jiantieban jtb clipboard" data-menu="显示历史|清除历史|设置…"><span class="tile-art"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#d-clip"/></svg></span><span class="tile-name">剪贴板</span></button>
+            </div>
+            <p class="empty" data-empty data-template="没有找到“%@”" hidden></p>
+            <div class="foot">
+              <span>8 个图标</span>
+              <span class="foot-ic" aria-hidden="true"><span class="fic"><svg viewBox="0 0 24 24"><use href="#m-grid"/></svg></span><span class="fic"><svg viewBox="0 0 24 24"><use href="#m-gear"/></svg></span></span>
+            </div>
+          </div>
+
+          <div class="popmenu" data-popmenu role="menu" aria-label="图标自己的菜单" hidden></div>
+        </div>
+      </div>
+
+      <div class="demo-caption">
+        <p class="demo-hint">点菜单栏里的 <svg class="inline-glyph" viewBox="0 0 18 18" role="img" aria-label="BarBarMan 的图标"><use href="#glyph"/></svg> 打开或关闭面板。直接输入即可搜索，方向键选择、<kbd>回车</kbd> 打开，或者点一个图标打开它自己的菜单。</p>
+        <div class="style-switch" data-style-switch hidden>
+          <span id="style-label">面板样式</span>
+          <span class="seg" role="group" aria-labelledby="style-label">
+            <button type="button" data-style-btn="grid" aria-pressed="true">网格</button>
+            <button type="button" data-style-btn="list" aria-pressed="false">列表</button>
+            <button type="button" data-style-btn="bar" aria-pressed="false">横条</button>
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" aria-labelledby="features">
+    <div class="section-head">
+      <h2 id="features">收纳起来，一个都不少。</h2>
+      <p>每个图标照常工作，只是先待在面板里，等你需要时再出来。</p>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#f-tuck"/></svg>
+        <h3>一键收纳</h3>
+        <p>除常驻图标外，所有菜单栏图标都会被收进面板，连刘海屏会“吃掉”的那些也不例外。</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#f-menu"/></svg>
+        <h3>原生点击</h3>
+        <p>在面板里左键、右键或按住 <kbd>⌥</kbd> 点击一个图标，它自己的菜单或弹窗就会打开，位置和选中高亮都和在菜单栏里一样。</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#f-styles"/></svg>
+        <h3>网格、列表、横条</h3>
+        <p>三种面板样式。图标呈现的是它在菜单栏里的实时样子，模板图标自动适配浅色和深色。</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#f-search"/></svg>
+        <h3>直接输入就行</h3>
+        <p>打开面板直接输入就能过滤，方向键加回车完成操作。也支持拼音：输入 <code>wx</code> 就能找到微信。</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#f-layout"/></svg>
+        <h3>布局由你定</h3>
+        <p>在设置里把图标在「菜单栏」「面板」「隐藏」三区之间拖拽，改完立即生效；每个图标都可以重命名。</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#f-rules"/></svg>
+        <h3>智能规则</h3>
+        <p>满足条件时自动把图标请回菜单栏：电量、电源、Wi‑Fi、App 运行或在前台、外接显示器、时间段。</p>
+      </div>
+    </div>
+    <p class="footnote">另外：新出现的图标会自动进入面板并带一个圆点，直到你看过为止；随时可以暂停收纳；支持开机启动；菜单栏图标有四种样式；提供英文和简体中文。</p>
+  </section>
+
+  <section class="wrap section" aria-labelledby="how">
+    <div class="section-head">
+      <h2 id="how">工作原理。</h2>
+      <p>macOS 26 的菜单栏，从左到右，就是 BarBarMan 摆放它的方式。</p>
+    </div>
+    <div class="anatomy" role="img" aria-label="菜单栏从左到右：被收纳的图标、BarBarMan 的分隔项、常驻图标、BarBarMan 图标、控制中心、时钟。">
+      <span class="tuck">被收纳的图标 …</span>
+      <span class="sep"></span>
+      <span>常驻图标</span>
+      <span class="glyph"><svg class="inline-glyph" viewBox="0 0 18 18" aria-hidden="true"><use href="#glyph"/></svg>BarBarMan</span>
+      <span>控制中心</span>
+      <span>时钟</span>
+    </div>
+    <div class="cards four">
+      <div class="card">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#f-hide"/></svg>
+        <h3>眼不见为净</h3>
+        <p>BarBarMan 拥有一个隐形分隔项。收纳时它会长到 10,000 点宽，把左侧所有图标推出屏幕。</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#f-id"/></svg>
+        <h3>认清每个图标</h3>
+        <p>在 macOS 26 中，每个菜单栏图标都是一个由控制中心托管的窗口。BarBarMan 通过辅助功能把它和所属的 App 一一对应。</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#f-click"/></svg>
+        <h3>一次真实的点击</h3>
+        <p>选中图标后，BarBarMan 会把它临时移到自己的图标旁边，再真实地点击一次。菜单一关，图标就回到原位。</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#f-notch"/></svg>
+        <h3>永远不被刘海挡住</h3>
+        <p>BarBarMan 的图标紧挨着控制中心，所以菜单栏再满，刘海也挡不到它。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" aria-labelledby="shots">
+    <div class="section-head">
+      <h2 id="shots">真实的菜单栏上。</h2>
+      <p>三种面板样式和背后的设置页，均在 macOS 26 深色模式下截取。</p>
+    </div>
+    <div class="shots">
+      <figure class="shot shot-desk">
+        <div class="shot-screen"><img src="../assets/shots/zh/panel-grid.png" alt="网格样式的面板：搜索框下方是两行带名称的菜单栏图标。" width="540" height="288" loading="lazy"></div>
+        <figcaption>网格（默认）。</figcaption>
+      </figure>
+      <figure class="shot shot-desk">
+        <div class="shot-screen"><img src="../assets/shots/zh/panel-list.png" alt="列表样式的面板：每个图标一行，显示完整名称。" width="376" height="530" loading="lazy"></div>
+        <figcaption>列表：显示完整名称。</figcaption>
+      </figure>
+      <figure class="shot shot-desk">
+        <div class="shot-screen"><img src="../assets/shots/zh/panel-bar.png" alt="横条样式的面板：一条纤细的图标带。" width="506" height="94" loading="lazy"></div>
+        <figcaption>横条：一条纤细的图标带。</figcaption>
+      </figure>
+    </div>
+    <div class="shots shots-two">
+      <figure class="shot">
+        <div class="shot-screen"><img src="../assets/shots/zh/appearance.webp" alt="设置 › 外观：选择网格、列表或横条样式，以及图标显示方式。" width="700" height="431" loading="lazy"></div>
+        <figcaption>外观：面板样式和图标显示方式。</figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="shot-screen"><img src="../assets/shots/zh/layout.webp" alt="设置 › 布局：菜单栏预览下方是「菜单栏」「面板」「隐藏」三个分区。" width="700" height="431" loading="lazy"></div>
+        <figcaption>布局：在「菜单栏」「面板」「隐藏」三区之间拖拽。</figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="shot-screen"><img src="../assets/shots/zh/rules.webp" alt="设置 › 智能规则：低电量、指定 Wi‑Fi、外接显示器、工作时间等灵感模板。" width="700" height="431" loading="lazy"></div>
+        <figcaption>智能规则：在对的时间，显示对的图标。</figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="shot-screen"><img src="../assets/shots/zh/support.webp" alt="设置 › 支持与反馈：赞助、在 GitHub 点星、报告问题、建议新功能。" width="700" height="431" loading="lazy"></div>
+        <figcaption>支持与反馈：一键报告问题或提出想法。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="wrap section" aria-labelledby="privacy">
+    <div class="section-head">
+      <h2 id="privacy">它只管自己的事。</h2>
+      <p>一个能看到你整条菜单栏的工具，不该把其中任何内容告诉任何人。</p>
+    </div>
+    <div class="duo">
+      <div class="card">
+        <ul class="plain-list">
+          <li><b>不联网，不统计，不要账号</b>BarBarMan 从不连接互联网。反馈和赞助按钮只会在浏览器里打开一个网页。</li>
+          <li><b>一切都留在你的 Mac 上</b>设置、你给图标起的名字，以及缓存的图标画面，都只保存在你的 Mac 上。</li>
+          <li><b>报告问题前先给你过目</b>「报告问题」会在 GitHub 打开一个表单，自动填好 BarBarMan 和 macOS 版本。不含任何个人信息，也不含你的 App 或菜单栏图标的名称；在你提交之前不会发送任何内容。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <ul class="plain-list">
+          <li><b>辅助功能 <span class="tag">必需</span></b>识别每个菜单栏图标属于哪个 App、调整图标位置，并用真实的点击为你打开它们。</li>
+          <li><b>屏幕录制 <span class="tag">推荐</span></b>读取图标名称，并在面板中显示每个图标的实时外观。未授权时改为显示 App 图标。</li>
+          <li><b>定位服务 <span class="tag">可选</span></b>仅用于按 Wi‑Fi 条件判断的智能规则：macOS 要求开启它才能读取 Wi‑Fi 名称。</li>
+        </ul>
+      </div>
+    </div>
+    <p class="footnote">关于紫色指示器：每当有 App 捕获屏幕内容时，macOS 都会在菜单栏中显示它。BarBarMan 只捕获菜单栏图标所在的小窗口，并且只在面板或设置窗口打开时进行。</p>
+  </section>
+
+  <section class="wrap section" aria-labelledby="limits">
+    <div class="section-head">
+      <h2 id="limits">它做不到的事。</h2>
+      <p>与其之后才发现，不如现在就说清楚。</p>
+    </div>
+    <ul class="limits">
+      <li>需要 macOS 26。它收纳图标的方式依赖这个版本菜单栏的实现。</li>
+      <li>极少数用 Electron 构建的图标会忽略合成点击，遇到这种情况 BarBarMan 会改用辅助功能的「按下」动作。</li>
+      <li>如果有显示器摆在主屏左侧，被推出屏幕的图标坐标会落在它的范围内，不影响正常使用。</li>
+      <li>不上架 Mac App Store：这类工具无法在 App Sandbox 里工作。</li>
+    </ul>
+  </section>
+
+  <section class="wrap section get" aria-labelledby="get">
+    <div class="section-head">
+      <h2 id="get">三步装好，菜单栏就清爽了。</h2>
+    </div>
+    <ol class="steps">
+      <li><b>下载</b> GitHub Releases 上最新的 <code>.dmg</code>。</li>
+      <li>把 BarBarMan <b>拖进</b>「应用程序」。</li>
+      <li><b>打开它。</b>简短的欢迎指南会带你完成权限设置。之后点一下它的图标，收纳起来的图标就全部出来了。</li>
+    </ol>
+    <div class="actions">
+      <a class="btn btn-primary" href="https://github.com/glzlaohuai/BarBarMan/releases/latest">下载 macOS 版</a>
+      <a class="btn btn-outline" href="https://github.com/glzlaohuai/BarBarMan/releases">更新日志</a>
+    </div>
+    <p class="fineprint">它常驻菜单栏，没有 Dock 图标。</p>
+  </section>
+
+  <section class="wrap section" aria-labelledby="feedback">
+    <div class="section-head">
+      <h2 id="feedback">遇到问题？有新想法？</h2>
+      <p>两者都通过 GitHub Issues 提交。在 App 内的「设置 › 支持与反馈」，或右键 BarBarMan 图标，打开的表单会自动填好 BarBarMan 和 macOS 版本。需要一个免费的 GitHub 账号。</p>
+    </div>
+    <div class="cards feedback-cards">
+      <a class="card card-link" href="https://github.com/glzlaohuai/BarBarMan/issues/new?template=bug_report.yml">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#f-bug"/></svg>
+        <h3>报告问题</h3>
+        <p>有什么地方没有按预期工作。</p>
+      </a>
+      <a class="card card-link" href="https://github.com/glzlaohuai/BarBarMan/issues/new?template=feature_request.yml">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#f-idea"/></svg>
+        <h3>建议新功能</h3>
+        <p>提出新功能或改进建议。</p>
+      </a>
+      <a class="card card-link" href="https://github.com/glzlaohuai/BarBarMan/issues">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#f-search"/></svg>
+        <h3>已知问题</h3>
+        <p>看看已经有哪些反馈。</p>
+      </a>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="sponsor" id="sponsor" aria-labelledby="sponsor-title">
+      <svg class="heart" aria-hidden="true"><use href="#heart"/></svg>
+      <h2 id="sponsor-title">免费使用。</h2>
+      <p>BarBarMan 不收费。如果它让你的菜单栏变得清爽，欢迎赞助它的开发，帮它跟上每一个新的 macOS 版本。</p>
+      <div class="actions">
+        <a class="btn btn-sponsor" href="https://github.com/sponsors/glzlaohuai"><svg class="heart" aria-hidden="true"><use href="#heart"/></svg>赞助 BarBarMan</a>
+        <a class="btn btn-outline" href="https://github.com/glzlaohuai/BarBarMan"><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><use href="#f-star"/></svg>在 GitHub 点星</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="wrap footer">
+  <div class="footer-row">
+    <span class="push">© 2026 Liu Lifeng</span>
+    <a href="https://github.com/glzlaohuai/BarBarMan/releases">版本发布</a>
+    <a href="https://github.com/glzlaohuai/BarBarMan/issues">问题反馈</a>
+    <a href="https://github.com/glzlaohuai/BarBarMan">GitHub</a>
+    <a href="https://github.com/sponsors/glzlaohuai">赞助</a>
+    <a href="../" lang="en" hreflang="en">English</a>
+  </div>
+  <p>本页面不设置 Cookie，也不加载任何第三方资源。</p>
+</footer>
+
+</body>
+</html>
