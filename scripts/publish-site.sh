@@ -28,9 +28,9 @@ fail() { print -u2 -P "%F{red}error:%f $1"; exit 1; }
 [[ -s docs/CNAME ]] || fail "docs/CNAME is missing or empty."
 DOMAIN="$(<docs/CNAME)"
 
-# Every GitHub address on the pages must open for a visitor who is not signed in. The source
-# repository is private, and anything inside it, its releases included, is a 404 for everyone
-# else: that is how the download button once led nowhere while looking fine to its author.
+# Every GitHub address on the pages must open for a visitor who is not signed in: a link that
+# only works while signed in (a missing release, a private repository) would look fine to its
+# author and lead nowhere for everyone else.
 URLS=(${(u)${(f)"$(grep -rhoE 'https://github\.com/[^"<> )]+' docs || true)"}})
 for url in $URLS; do
   code="$(curl -s -o /dev/null -L --max-time 20 -w '%{http_code}' "$url" || true)"
